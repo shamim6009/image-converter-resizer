@@ -7,6 +7,7 @@ import {
   Layers3,
   Menu,
   Moon,
+  ScanText,
   Scaling,
   ShieldCheck,
   Sparkles,
@@ -31,6 +32,7 @@ const NAV_ITEMS: Array<{ id: WorkflowTab; label: string; icon: typeof Images }> 
   { id: 'bulk', label: 'Bulk Tools', icon: Layers3 },
   { id: 'compress', label: 'Compression', icon: Gauge },
   { id: 'background', label: 'BG Remover', icon: Eraser },
+  { id: 'text', label: 'Image to Text', icon: ScanText },
 ];
 
 export function Header({

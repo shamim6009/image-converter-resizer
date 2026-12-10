@@ -12,6 +12,7 @@ const TOOL_LINKS: Array<{ id: WorkflowTab; label: string }> = [
   { id: 'bulk', label: 'Bulk Tools' },
   { id: 'compress', label: 'Image Compression' },
   { id: 'background', label: 'Background Remover' },
+  { id: 'text', label: 'Image to Text' },
 ];
 
 export function Footer({ onNavigate, onOpenEditor }: FooterProps) {

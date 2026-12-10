@@ -15,7 +15,7 @@ export type OutputFormatId = 'jpeg' | 'png' | 'webp' | 'avif' | 'bmp' | 'ico';
 export type ResizeMode = 'original' | 'auto' | 'custom' | 'percentage';
 export type AutoResizeBy = 'width' | 'height' | 'longest' | 'max';
 export type FitMode = 'contain' | 'cover' | 'stretch' | 'fit-within';
-export type WorkflowTab = 'convert' | 'resize' | 'bulk' | 'compress' | 'background';
+export type WorkflowTab = 'convert' | 'resize' | 'bulk' | 'compress' | 'background' | 'text';
 export type ImageStatus = 'ready' | 'processing' | 'completed' | 'failed' | 'canceled';
 
 export interface InputFormatInfo {

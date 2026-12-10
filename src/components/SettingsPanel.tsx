@@ -80,6 +80,7 @@ const SECTION_ORDER: Record<WorkflowTab, Record<'format' | 'resize' | 'quality' 
   bulk: { format: 1, resize: 2, quality: 3, background: 4 },
   compress: { quality: 1, format: 2, resize: 3, background: 4 },
   background: { background: 1, format: 2, resize: 3, quality: 4 },
+  text: { format: 1, resize: 2, quality: 3, background: 4 },
 };
 
 export function SettingsPanel({

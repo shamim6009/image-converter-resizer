@@ -4,6 +4,7 @@ import type { WorkflowTab } from './types/image';
 import { useImageWorkspace } from './hooks/useImageWorkspace';
 import { useTheme } from './hooks/useTheme';
 import { useToasts } from './hooks/useToasts';
+import { useOcr } from './hooks/useOcr';
 import { getOutputFormat } from './lib/formats';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -14,6 +15,7 @@ import { ComparisonPanel } from './components/ComparisonPanel';
 import { ImageGrid } from './components/ImageGrid';
 import { BulkToolbar } from './components/BulkToolbar';
 import { BackgroundPanel } from './components/BackgroundPanel';
+import { TextPanel } from './components/TextPanel';
 import { GuideSections } from './components/GuideSections';
 import { Footer } from './components/Footer';
 import { Toasts } from './components/Toasts';
@@ -30,6 +32,7 @@ export default function App() {
   const { toasts, notify, dismiss } = useToasts();
   const { theme, toggleTheme } = useTheme();
   const workspace = useImageWorkspace(notify);
+  const ocr = useOcr(workspace.sources, notify);
   const [activeTab, setActiveTab] = useState<WorkflowTab>('convert');
   const [editorOpen, setEditorOpen] = useState(isEditorHash);
   const [editorFile, setEditorFile] = useState<File | null>(null);
@@ -95,8 +98,10 @@ export default function App() {
   const targetFormat = getOutputFormat(workspace.settings.format);
   const processedCount = Object.keys(workspace.results).length;
   const failedCount = Object.values(workspace.statuses).filter((status) => status === 'failed').length;
-  const locked = workspace.batch.running || workspace.zip.running || workspace.backgroundJob.running;
-  const showBackgroundPanel = activeTab === 'background' || workspace.backgroundJob.running;
+  const locked =
+    workspace.batch.running || workspace.zip.running || workspace.backgroundJob.running || ocr.job.running;
+  const textMode = activeTab === 'text';
+  const showBackgroundPanel = !textMode && (activeTab === 'background' || workspace.backgroundJob.running);
 
   return (
     <>
@@ -159,7 +164,8 @@ export default function App() {
                 className="workspace"
                 aria-label="Image conversion and resizing workspace"
               >
-                <div className="workspace-layout">
+                <div className={`workspace-layout ${textMode ? 'is-single' : ''}`}>
+                  {textMode ? null : (
                   <SettingsPanel
                     settings={workspace.settings}
                     onChange={workspace.updateSettings}
@@ -173,8 +179,20 @@ export default function App() {
                     locked={locked}
                     batchRunning={workspace.batch.running}
                   />
+                  )}
 
                   <div className="workspace-main">
+                    {textMode ? (
+                      <TextPanel
+                        sources={workspace.sources}
+                        activeSource={workspace.activeSource}
+                        selectedIds={workspace.selectedIds}
+                        ocr={ocr}
+                        disabled={locked || workspace.isImporting}
+                        onCopied={(message) => notify(message, message.startsWith('Copy failed') ? 'error' : 'success')}
+                      />
+                    ) : null}
+
                     {showBackgroundPanel ? (
                       <BackgroundPanel
                         sources={workspace.sources}
@@ -187,6 +205,7 @@ export default function App() {
                       />
                     ) : null}
 
+                    {textMode ? null : (
                     <ComparisonPanel
                       source={workspace.activeSource}
                       result={workspace.activeResult}
@@ -197,7 +216,9 @@ export default function App() {
                       onDownload={workspace.downloadResult}
                       onRetry={workspace.reprocessActive}
                     />
+                    )}
 
+                    {textMode ? null : (
                     <BulkToolbar
                       sourceCount={workspace.sources.length}
                       selectedCount={workspace.selectedIds.size}
@@ -212,6 +233,7 @@ export default function App() {
                       onDownloadZip={workspace.downloadAllAsZip}
                       onClearAll={workspace.clearAll}
                     />
+                    )}
 
                     <ImageGrid
                       sources={workspace.sources}

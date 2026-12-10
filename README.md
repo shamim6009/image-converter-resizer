@@ -24,6 +24,10 @@ GitHub Pages.
 - **Background remover**: one-click AI cut-outs that run in the browser
   (`@imgly/background-removal`). The model is downloaded from the library's CDN
   on first use; the photo itself is never uploaded.
+- **Image to Text (OCR)**: extract text from screenshots, scans and photos in
+  16 languages (including Bangla, Hindi and Arabic) with `tesseract.js`. Edit,
+  copy or download the result as `.txt`, one image or in bulk. The language
+  model is downloaded on first use; the image itself is never uploaded.
 - **Photo editor** (`#/editor`): crop, rotate, flip, resize, adjustments and
   filters, text, shapes, stickers, free drawing, image layers, borders,
   undo/redo and PNG/JPG/WebP export, built on Fabric.js.
@@ -44,6 +48,7 @@ GitHub Pages.
 | TIFF           | UTIF                                               |
 | AVIF           | native browser encoder, `@jsquash/avif` WASM fallback |
 | ZIP            | JSZip                                              |
+| OCR            | tesseract.js (lazy-loaded)                         |
 | Tests          | Vitest                                             |
 
 ## Getting started

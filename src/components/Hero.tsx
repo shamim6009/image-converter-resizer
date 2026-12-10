@@ -1,4 +1,4 @@
-import { Eraser, Gauge, Images, Layers3, LockKeyhole, Scaling, ShieldCheck, Sparkles, Zap } from 'lucide-react';
+import { Eraser, Gauge, Images, Layers3, LockKeyhole, Scaling, ScanText, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import type { WorkflowTab } from '../types/image';
 
 interface HeroProps {
@@ -12,6 +12,7 @@ const TAB_META: Record<WorkflowTab, { label: string; icon: typeof Images }> = {
   bulk: { label: 'Bulk studio', icon: Layers3 },
   compress: { label: 'Compress', icon: Gauge },
   background: { label: 'Remove BG', icon: Eraser },
+  text: { label: 'Image to Text', icon: ScanText },
 };
 
 const COPY: Record<WorkflowTab, { eyebrow: string; description: string }> = {
@@ -39,6 +40,11 @@ const COPY: Record<WorkflowTab, { eyebrow: string; description: string }> = {
     eyebrow: 'AI background remover',
     description:
       'Cut out people, products and objects in one click. The AI model runs in your browser, so photos stay on your device.',
+  },
+  text: {
+    eyebrow: 'Image to text converter',
+    description:
+      'Extract text from screenshots, scans and photos with OCR in 16 languages, including Bangla. Copy it or download a .txt, all without uploading.',
   },
 };
 
